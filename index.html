@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -7,38 +7,74 @@
 		<title>Generador de QR</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
-		<link rel="stylesheet" href="css/styles.css">
+		<link rel="stylesheet" href="css/styles.css" />
+		<script defer src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+		<script defer src="js/particles.js"></script>
 		<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 		<script defer src="js/app.js"></script>
-		<script defer src="js/particles.js"></script>
 	</head>
 	<body>
-        <!-- particles.js container --> <!-- stats - count particles -->
+		<div class="containerHeader">
+			<div id="particles-js"></div>
 
-        <div class="containerHeader">
-            <div id="particles-js"></div>
-            <div class="containMain contenedor">
-                <div class="item">
-                    <h1> Generador de Codigos QR</h1>
-                    <p>
-						Esta herramienta permitira generar un codigo QR de
-						cualquier enlace que se le coloque 
-                    </p>
-                </div>
-		<!--cODIGO QR-->
-		<div class="contenedor">
-			<form action="" id="formulario" class="formulario">
-				<input type="text" id="link" placeholder="Escribe el texto o URL" />
-				<button class="btn">Generar QR</button>
-			</form>
-			<div id="contenedorQR" class="contenedorQR"></div>
-		</p>
-	</div>
-        
-		<script src="http://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-        <!-- stats.js lib -->
-        <script src="js/particles.js"></script>
+			<main class="containMain contenedor">
+				<div class="item">
+					<h1>Generador de Códigos QR</h1>
+					<p>
+						Esta herramienta te permitirá generar, simplificar y descargar un
+						código QR limpio de cualquier texto o enlace que coloques.
+					</p>
+				</div>
+
+				<!-- Código QR -->
+				<div class="qrPanel">
+					<form action="" id="formulario" class="formulario" novalidate>
+						<input
+							type="text"
+							id="link"
+							placeholder="Escribe el texto o URL (ej. https://...)"
+							autocomplete="off"
+							required
+						/>
+
+						<label class="opcionSimplificar" for="simplificarQR">
+							<input type="checkbox" id="simplificarQR" checked />
+							<span class="switchVisual" aria-hidden="true"></span>
+							<span class="opcionTexto">
+								<strong>Simplificar QR</strong>
+								<small>Limpia y acorta enlaces largos para reducir los cuadros</small>
+							</span>
+						</label>
+
+						<p id="mensajeError" class="mensajeError" role="alert" aria-live="polite"></p>
+						<button type="submit" id="btnGenerar" class="btn">Generar QR</button>
+					</form>
+
+					<div id="resultadoQR" class="resultadoQR oculto">
+						<div id="contenedorQR" class="contenedorQR"></div>
+						<div id="infoQR" class="infoQR oculto"></div>
+						<div class="accionesQR">
+							<button type="button" id="btnDescargar" class="btn btnDescargar">
+								<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+									<polyline points="7 10 12 15 17 10" />
+									<line x1="12" y1="15" x2="12" y2="3" />
+								</svg>
+								Descargar PNG
+							</button>
+							<button type="button" id="btnCopiar" class="btn btnSecundario">
+								<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+								</svg>
+								<span id="textoCopiar">Copiar imagen</span>
+							</button>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
 	</body>
 </html>
