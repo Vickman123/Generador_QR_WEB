@@ -4,10 +4,10 @@
 		<meta charset="UTF-8" />
 		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>Generador de QR</title>
+		<title>Generador de Códigos QR</title>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
 		<link rel="stylesheet" href="css/styles.css" />
 		<script defer src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
@@ -17,63 +17,165 @@
 	</head>
 	<body>
 		<div class="containerHeader">
+			<!-- Decoración de fondo -->
+			<div class="fondoDecorativo" aria-hidden="true">
+				<svg class="ondaSuperiorIzq" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M-20 190C35 110 135 45 270 0H185C95 38 25 90 -20 155V190Z" fill="url(#goldTop)" />
+					<path d="M-20 250C70 150 200 72 390 0H295C165 55 55 125 -20 220V250Z" fill="rgba(226, 232, 240, 0.45)" />
+					<defs>
+						<linearGradient id="goldTop" x1="0" y1="0" x2="270" y2="180" gradientUnits="userSpaceOnUse">
+							<stop stop-color="#c19129" />
+							<stop offset="0.55" stop-color="#e3c068" />
+							<stop offset="1" stop-color="#b7851e" />
+						</linearGradient>
+					</defs>
+				</svg>
+
+				<svg class="ondaInferiorDer" viewBox="0 0 540 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M120 260C250 215 390 155 540 45V260H120Z" fill="url(#goldBottom)" />
+					<path d="M195 260C325 225 445 170 540 95V260H195Z" fill="#132238" />
+					<defs>
+						<linearGradient id="goldBottom" x1="150" y1="260" x2="540" y2="75" gradientUnits="userSpaceOnUse">
+							<stop stop-color="#b3821c" />
+							<stop offset="0.5" stop-color="#e3c26d" />
+							<stop offset="1" stop-color="#f3df9e" />
+						</linearGradient>
+					</defs>
+				</svg>
+			</div>
+
 			<div id="particles-js"></div>
 
 			<main class="containMain contenedor">
-				<div class="item">
-					<h1>Generador de Códigos QR</h1>
+				<section class="item">
+					<div class="marcaIcono" aria-hidden="true">
+						<svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+							<rect x="2.5" y="2.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="3" />
+							<rect x="6.5" y="6.5" width="4" height="4" rx="0.6" fill="currentColor" />
+							<rect x="21.5" y="2.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="3" />
+							<rect x="25.5" y="6.5" width="4" height="4" rx="0.6" fill="currentColor" />
+							<rect x="2.5" y="21.5" width="12" height="12" rx="2" stroke="currentColor" stroke-width="3" />
+							<rect x="6.5" y="25.5" width="4" height="4" rx="0.6" fill="currentColor" />
+							<rect x="20" y="20" width="4.5" height="4.5" rx="0.8" fill="currentColor" />
+							<rect x="26" y="20" width="4.5" height="4.5" rx="0.8" fill="currentColor" />
+							<rect x="31" y="25" width="3.5" height="9" rx="0.8" fill="currentColor" />
+							<rect x="20" y="26.5" width="4.5" height="7.5" rx="0.8" fill="currentColor" />
+							<rect x="25.5" y="29.5" width="4.5" height="4.5" rx="0.8" fill="currentColor" />
+						</svg>
+					</div>
+
+					<h1>
+						Generador de<br />
+						Códigos <span class="acentoDorado">QR</span>
+					</h1>
+
+					<div class="lineaDorada" aria-hidden="true"></div>
+
 					<p>
-						Esta herramienta te permitirá generar, simplificar y descargar un
-						código QR limpio de cualquier texto o enlace que coloques.
+						Genera y descarga un código QR limpio de cualquier texto o enlace.
 					</p>
-				</div>
 
-				<!-- Código QR -->
-				<div class="qrPanel">
-					<form action="" id="formulario" class="formulario" novalidate>
-						<input
-							type="text"
-							id="link"
-							placeholder="Escribe el texto o URL (ej. https://...)"
-							autocomplete="off"
-							required
-						/>
-
-						<label class="opcionSimplificar" for="simplificarQR">
-							<input type="checkbox" id="simplificarQR" checked />
-							<span class="switchVisual" aria-hidden="true"></span>
-							<span class="opcionTexto">
-								<strong>Simplificar QR</strong>
-								<small>Limpia y acorta enlaces largos para reducir los cuadros</small>
+					<ul class="beneficios" aria-label="Características">
+						<li class="beneficioItem">
+							<span class="beneficioIcono" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="currentColor">
+									<path d="M13 2L4.5 13.5H11L10 22L19.5 10.5H13L13 2Z" />
+								</svg>
 							</span>
-						</label>
-
-						<p id="mensajeError" class="mensajeError" role="alert" aria-live="polite"></p>
-						<button type="submit" id="btnGenerar" class="btn">Generar QR</button>
-					</form>
-
-					<div id="resultadoQR" class="resultadoQR oculto">
-						<div id="contenedorQR" class="contenedorQR"></div>
-						<div id="infoQR" class="infoQR oculto"></div>
-						<div class="accionesQR">
-							<button type="button" id="btnDescargar" class="btn btnDescargar">
-								<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<span>Rápido</span>
+						</li>
+						<li class="beneficioItem">
+							<span class="beneficioIcono" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+									<line x1="4" y1="8" x2="20" y2="8" />
+									<line x1="4" y1="16" x2="20" y2="16" />
+									<circle cx="9" cy="8" r="2.2" fill="#fbf5e6" />
+									<circle cx="15" cy="16" r="2.2" fill="#fbf5e6" />
+								</svg>
+							</span>
+							<span>Simple</span>
+						</li>
+						<li class="beneficioItem">
+							<span class="beneficioIcono" aria-hidden="true">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
 									<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
 									<polyline points="7 10 12 15 17 10" />
 									<line x1="12" y1="15" x2="12" y2="3" />
 								</svg>
-								Descargar PNG
-							</button>
-							<button type="button" id="btnCopiar" class="btn btnSecundario">
-								<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-									<rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-									<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-								</svg>
-								<span id="textoCopiar">Copiar imagen</span>
-							</button>
+							</span>
+							<span>Descargable</span>
+						</li>
+					</ul>
+				</section>
+
+				<!-- Panel principal de Código QR -->
+				<section class="qrPanel">
+					<form action="" id="formulario" class="formulario" novalidate>
+						<div class="campoInput">
+							<svg class="iconoInput" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+								<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+								<path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+							</svg>
+							<input
+								type="text"
+								id="link"
+								placeholder="Escribe un texto o URL (ej. https://...)"
+								autocomplete="off"
+								required
+							/>
 						</div>
-					</div>
-				</div>
+
+						<label class="opcionSimplificar" for="simplificarQR" title="Limpia parámetros de rastreo, acorta enlaces largos y reduce los cuadros del QR">
+							<input type="checkbox" id="simplificarQR" checked />
+							<span class="switchVisual" aria-hidden="true"></span>
+							<span class="opcionTexto">Simplificar enlace</span>
+						</label>
+
+						<p id="mensajeError" class="mensajeError" role="alert" aria-live="polite"></p>
+
+						<div class="zonaQR">
+							<div id="resultadoQR" class="resultadoQR oculto">
+								<div id="contenedorQR" class="contenedorQR"></div>
+								<div id="infoQR" class="infoQR oculto"></div>
+								<div class="accionesQR">
+									<button type="button" id="btnDescargar" class="btn btnDescargar">
+										<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+											<polyline points="7 10 12 15 17 10" />
+											<line x1="12" y1="15" x2="12" y2="3" />
+										</svg>
+										Descargar PNG
+									</button>
+									<button type="button" id="btnCopiar" class="btn btnSecundario">
+										<svg class="iconoBtn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+											<rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+											<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+										</svg>
+										<span id="textoCopiar">Copiar imagen</span>
+									</button>
+								</div>
+							</div>
+
+							<div class="qrPlaceholder" aria-hidden="true">
+								<svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+									<rect x="6" y="6" width="18" height="18" rx="3" stroke="currentColor" stroke-width="4" />
+									<rect x="12" y="12" width="6" height="6" rx="1" fill="currentColor" />
+									<rect x="40" y="6" width="18" height="18" rx="3" stroke="currentColor" stroke-width="4" />
+									<rect x="46" y="12" width="6" height="6" rx="1" fill="currentColor" />
+									<rect x="6" y="40" width="18" height="18" rx="3" stroke="currentColor" stroke-width="4" />
+									<rect x="12" y="46" width="6" height="6" rx="1" fill="currentColor" />
+									<rect x="36" y="36" width="7" height="7" rx="1.2" fill="currentColor" />
+									<rect x="47" y="36" width="11" height="7" rx="1.2" fill="currentColor" />
+									<rect x="36" y="47" width="7" height="11" rx="1.2" fill="currentColor" />
+									<rect x="47" y="47" width="11" height="11" rx="1.2" fill="currentColor" />
+								</svg>
+								<span>Tu código QR aparecerá aquí</span>
+							</div>
+						</div>
+
+						<button type="submit" id="btnGenerar" class="btn btnPrincipal">Generar QR</button>
+					</form>
+				</section>
 			</main>
 		</div>
 	</body>
